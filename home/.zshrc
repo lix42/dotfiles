@@ -72,6 +72,12 @@ HIST_STAMPS="yyyy-mm-dd"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(alias-finder brew colored-man-pages eza fancy-ctrl-z gh git httpie tldr tmux uv zoxide)
 
+# Homebrew may be owned by a separate admin account, which fails Oh My Zsh's
+# ownership check on completion directories. Skip the check only in that case.
+if [[ -d $HOMEBREW_PREFIX/share/zsh && ! -O $HOMEBREW_PREFIX/share/zsh ]]; then
+  ZSH_DISABLE_COMPFIX=true
+fi
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
